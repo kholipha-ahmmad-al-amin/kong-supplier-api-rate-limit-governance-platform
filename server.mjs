@@ -1,0 +1,1 @@
+import express from'express';import{quotas}from'./domain.mjs';const d=quotas(),a=express();a.get('/health',(_,r)=>r.json({status:'ok',quotas:d.items.length}));const p=Number(process.env.QUOTA_PORT)||20600;a.listen(p,'0.0.0.0',()=>console.log(`Rate-limit governance service on 0.0.0.0:${p}`));
